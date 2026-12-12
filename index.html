@@ -111,7 +111,7 @@ async function film(letter,n,signal){
  try{
   const r=await fetch(code+'.bin',{signal})
   if(!r.ok)throw Error()
-  const total=Number(r.headers.get('content-length'))
+  const total={"B1": 26055277, "B2": 25004051, "B3": 25504065, "B4": 31820672, "B5": 39997577, "B6": 36496489, "B7": 24240824, "A1": 38322950, "A2": 53928487, "A3": 37301905}[code]
   let buf
   if(total&&r.body){
    const reader=r.body.getReader()
