@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonshine · Reel review</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>
+*{box-sizing:border-box}body{margin:0;background:#151316;color:#faf6f2;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#211f22;border-bottom:1px solid #403d40;padding:13px 4%;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header strong{letter-spacing:-.5px;font-size:19px}nav,aside,div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}aside{margin-left:auto}a{color:inherit;text-underline-offset:4px}
+nav a,button{padding:8px 13px;background:#302c30;border:1px solid #504b50;border-radius:7px;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+nav a.active,button[aria-pressed=true]{background:#ffd7aa;color:#301f17;border-color:#ffd7aa;font-weight:600}
+button:hover,nav a:hover{border-color:#ffd7aa}main{max-width:1090px;margin:auto;padding:24px}
+h1{font-size:26px;margin:0 0 18px;letter-spacing:-.7px}section{display:grid;grid-template-columns:1fr 1fr 300px;gap:24px;align-items:start}
+video{width:100%;aspect-ratio:9/16;display:block;background:#090909;border-radius:9px;max-height:72vh;object-fit:contain}
+figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px}
+small,aside,p,output{color:#c6bfc4;font-size:14px}article{padding-top:1px}article div{margin:12px 0 24px}label,b{font-weight:600}
+textarea{display:block;width:100%;margin:10px 0;padding:12px;font:inherit;background:#231f23;color:inherit;border:1px solid #544e54;border-radius:8px;resize:vertical}
+footer{margin-top:26px;display:flex;gap:12px;justify-content:space-between}p{line-height:1.6}section.single{grid-template-columns:minmax(270px,385px) minmax(270px,375px);justify-content:center}
+@media(max-width:880px){section,section.single{grid-template-columns:1fr 1fr;gap:14px}article{grid-column:1/-1}section.single figure{grid-column:1/-1;width:min(100%,330px);margin:auto}header{gap:10px}aside{margin:0}nav{order:3;width:100%;justify-content:space-between}nav a{padding:7px 10px}main{padding:16px}h1{font-size:22px}figcaption{font-size:13px;flex-wrap:wrap;gap:4px}header strong{font-size:16px}small{font-size:12px}}
+
+header{gap:12px}header strong{margin-right:8px}
+button,a{touch-action:manipulation}button{min-height:42px}
+aside a{font-size:14px}
+output{display:block;min-height:22px}
+.loading{display:grid;place-items:center;background:#0d0b0e;border-radius:9px;aspect-ratio:9/16;max-height:70vh;margin:auto;color:#dbc9ba;font-size:14px}
+[hidden]{display:none!important}figure button{margin-top:8px}nav a{min-width:35px;text-align:center}
+article div{gap:6px}article button{padding:8px 12px}
+#report{max-width:700px;margin:auto}#report p{border-bottom:1px solid #504b50;padding-bottom:14px;white-space:pre-wrap;overflow-wrap:anywhere}#report a{color:#ffd7aa}
+@media(max-width:880px){header{padding:9px 14px;gap:8px}nav{gap:4px;order:4}nav a{padding:8px 5px;flex:1}header strong{margin:0}aside{margin-left:auto}header>a{font-size:14px}section{gap:10px}footer{margin:16px 0 24px}article div{margin:8px 0 14px}article p{margin:0 0 10px;font-size:13px}figcaption{min-height:41px;align-content:start}section.single figure{width:min(100%,29vh)}section.single figcaption{min-height:0}.loading{width:100%}textarea{font-size:16px}h1{font-size:20px;margin:0 0 12px}}
+@media(max-width:360px){main{padding:12px}header{padding:8px}article button{padding:6px 10px}}
+</style>
+<header><strong>Moonshine</strong><nav></nav><aside></aside><a id="all">All notes</a></header><main></main>
+<script type="module">
+const titles=['Room to crowd','Performer and audience','People and atmosphere','Sing it back','Around the tables','After midnight','Hands up']
+const $=s=>document.querySelector(s)
+const [secret,part]=location.hash.slice(1).split('/')
+if(!/^[a-f0-9]{64}$/.test(secret)){
+ $('header').innerHTML='<strong>Moonshine</strong>'
+ $('main').innerHTML='<h1>Reel review</h1><p>Open the full review link in Apple Notes to unlock the videos and feedback.</p>'
+}else{
+const enc=new TextEncoder(),dec=new TextDecoder()
+const digest=async name=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(name+secret)))
+const key=async name=>crypto.subtle.importKey('raw',await digest(name),'AES-GCM',false,['encrypt','decrypt'])
+const video=await key('video'),feedback=await key('feedback')
+const id=Array.from((await digest('address')).slice(0,16),x=>x.toString(16).padStart(2,'0')).join('')
+const store='https://textdb.dev/api/data/qc-'+id,local='qc-moon-'+id
+const decrypt=(k,b,a='')=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode(a)},k,b.subarray(12))
+async function seal(obj){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const out=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},feedback,enc.encode(JSON.stringify(obj))))
+ let s=String.fromCharCode(...iv)
+ for(let i=0;i<out.length;i+=8192)s+=String.fromCharCode(...out.slice(i,i+8192))
+ return JSON.stringify({sealed:btoa(s)})
+}
+async function open(s){
+ const bytes=Uint8Array.from(atob(JSON.parse(s).sealed),x=>x.charCodeAt(0))
+ return JSON.parse(dec.decode(await decrypt(feedback,bytes)))
+}
+let data={},pending={},busy=false,timer,version=0,warning='',status='Checking notes…',current=0,aborter,urls=[],writes=Promise.resolve()
+try{const stored=localStorage.getItem(local);if(stored)({data,pending}=await open(stored))}catch{}
+function cache(){
+ const snap=structuredClone({data,pending})
+ writes=writes.then(async()=>localStorage.setItem(local,await seal(snap))).catch(()=>{warning='Browser storage unavailable. '})
+}
+function say(t){status=t;for(const o of document.querySelectorAll('output'))o.textContent=warning+t}
+function schedule(ms=550){clearTimeout(timer);timer=setTimeout(sync,ms)}
+function save(k,v){pending[k]=data[k]=v;version++;cache();say('Saving…');schedule()}
+async function read(){
+ const r=await fetch(store,{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error('read')
+ return open(await r.text())
+}
+async function sync(){
+ if(busy)return
+ busy=true
+ const start=version
+ try{
+  const remote=await read(), batch={...pending}
+  const merged={...remote,...batch}
+  if(Object.keys(batch).length){
+   const r=await fetch(store,{method:'POST',headers:{'Content-Type':'text/plain'},body:await seal(merged),signal:AbortSignal.timeout(12000)})
+   if(!r.ok)throw Error('post')
+   const check=await read()
+   for(const [k,v] of Object.entries(batch)){
+    if(check[k]!==v)throw Error('verify')
+    if(pending[k]===v)delete pending[k]
+   }
+   data={...check,...pending}
+  }else data=merged
+  cache()
+  refresh()
+  say(Object.keys(pending).length?'Saving…':'Synced across devices')
+ }catch{say(Object.keys(pending).length?'Not synced. Retry when online.':'Can’t check saved notes. Retry.')}
+ finally{busy=false;if(start!==version)schedule(100)}
+}
+const link=n=>'#'+secret+'/'+n
+function refresh(){
+ if(!current){
+  const list=$('#list');if(!list)return;list.replaceChildren()
+  titles.forEach((name,i)=>{
+   const p=document.createElement('p'),a=document.createElement('a')
+   a.href=link(i+1);a.textContent='0'+(i+1)+'  '+name
+   p.append(a,'  ·  '+(data['pick'+(i+1)]||'No pick')+'\n'+(data['note'+(i+1)]||'—'));list.append(p)
+  })
+ }else{
+  document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===data['pick'+current])))
+ }
+ const box=$('textarea')
+ if(box&&box!==document.activeElement)box.value=data[box.id]||''
+}
+async function film(letter,n,signal){
+ const code=letter+n,fig=$('#'+code),v=fig.querySelector('video'),msg=fig.querySelector('.loading'),retry=fig.querySelector('button')
+ retry.hidden=true;msg.textContent='Loading '+letter+'…'
+ let object
+ try{
+  const r=await fetch(code+'.bin',{signal})
+  if(!r.ok)throw Error()
+  const total=Number(r.headers.get('content-length'))
+  let buf
+  if(total&&r.body){
+   const reader=r.body.getReader()
+   let size=0;buf=new Uint8Array(total)
+   while(true){const {done,value}=await reader.read();if(done)break;buf.set(value,size);size+=value.length;msg.textContent='Loading '+letter+' · '+Math.round(100*size/total)+'%'}
+  }else buf=new Uint8Array(await r.arrayBuffer())
+  if(signal.aborted)return
+  const clear=await decrypt(video,buf,code)
+  if(signal.aborted)return
+  object=URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));urls.push(object)
+  const a=$('#open'+letter);a.href=object;a.hidden=false
+  v.onloadedmetadata=()=>{fig.querySelector('small').textContent=v.duration.toFixed(1)+' s';msg.hidden=true;v.hidden=false}
+  v.onplay=()=>document.querySelectorAll('video').forEach(x=>{if(v!==x)x.pause()})
+  v.onerror=()=>{msg.textContent='Playback unavailable';msg.hidden=false;retry.hidden=false}
+  v.src=object+'#t=0.001';v.load()
+ }catch{if(!signal.aborted){msg.textContent='Couldn’t load '+letter;retry.hidden=false}}
+ retry.onclick=()=>film(letter,n,signal)
+}
+function draw(){
+ aborter?.abort();aborter=new AbortController()
+ document.querySelectorAll('video').forEach(v=>{v.pause();v.onerror=null;v.removeAttribute('src');v.load()})
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ const path=location.hash.split('/')[1]
+ current=path==='notes'?0:/^[1-7]$/.test(path)?Number(path):1
+ const n=current,paired=n<=3
+ $('nav').innerHTML=titles.map((t,i)=>'<a class="'+(i+1===n?'active':'')+'" href="'+link(i+1)+'" title="'+t+'">0'+(i+1)+'</a>').join('')
+ $('#all').href=link(n?'notes':1);$('#all').textContent=n?'All notes':'Reels'
+ const actions='<output aria-live="polite"></output><button id="sync">Sync now</button>'
+ $('aside').replaceChildren()
+ if(n){
+ const letters=paired?['A','B']:['B']
+ $('aside').innerHTML=letters.map(l=>'<a hidden id="open'+l+'" target="_blank" rel="noopener">Open '+l+'</a>').join('')
+ const films=letters.map(l=>'<figure id="'+l+n+'"><figcaption><b>'+l+' · '+(l==='A'?'Gemini 4 Neon':'GPT-6.3 Astra')+'</b><small></small></figcaption><div class="loading"></div><video hidden playsinline controls preload="auto"></video><button hidden>Retry video</button></figure>').join('')
+ const picks=(paired?['A','B','Both','Neither']:['B','Neither']).map(x=>'<button data-pick="'+x+'">'+(paired?x:x==='B'?'Keep B':'Pass')+'</button>').join('')
+ $('main').innerHTML='<h1>0'+n+' &nbsp; '+titles[n-1]+'</h1><section class="'+(paired?'':'single')+'">'+films+'<article>'+(paired?'':'<p>Gemini A is missing for this round.</p>')+'<b>Your pick</b><div>'+picks+'</div><label for="note'+n+'">Notes for 0'+n+'</label><textarea id="note'+n+'" rows="3" placeholder="What would you keep or change?"></textarea>'+actions+'<footer>'+(n>1?'<a href="'+link(n-1)+'">Previous</a>':'<span></span>')+'<a href="'+link(n===7?'notes':n+1)+'">'+(n===7?'All notes':'Next reel')+' →</a></footer></article></section>'
+ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{save('pick'+n,data['pick'+n]===b.dataset.pick?'':b.dataset.pick);refresh()})
+ letters.forEach(l=>film(l,n,aborter.signal))
+ }else{
+ $('main').innerHTML='<article id="report"><h1>All notes</h1><label for="overall">Overall feedback</label><textarea id="overall" rows="3" placeholder="Thoughts on the whole set"></textarea>'+actions+' <button id="copy">Copy answers</button><section id="list" style="display:block"></section></article>'
+ $('#copy').onclick=async()=>{
+ const text='Moonshine\n'+(data.overall||'')+'\n'+[...document.querySelectorAll('#list p')].map(p=>p.textContent).join('\n\n')
+ try{await navigator.clipboard.writeText(text);$('#copy').textContent='Copied'}catch{prompt('Copy answers',text)}
+ }
+ }
+ $('textarea').oninput=e=>save(e.target.id,e.target.value)
+ $('textarea').onblur=()=>{if(Object.keys(pending).length)schedule(0);else if(document.querySelector('textarea'))refresh()}
+ $('#sync').onclick=()=>{say('Checking notes…');sync()}
+ refresh();say(status);window.scrollTo(0,0)
+}
+window.onhashchange=draw;window.ononline=sync
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||Object.keys(pending).length)sync()})
+draw();sync()
+}
+</script></html>
