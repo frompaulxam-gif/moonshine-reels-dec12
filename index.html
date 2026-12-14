@@ -1,37 +1,70 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonshine · Reel review</title>
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>
-*{box-sizing:border-box}body{margin:0;background:#151316;color:#faf6f2;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
-header{position:sticky;top:0;z-index:2;background:#211f22;border-bottom:1px solid #403d40;padding:13px 4%;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-header strong{letter-spacing:-.5px;font-size:19px}nav,aside,div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}aside{margin-left:auto}a{color:inherit;text-underline-offset:4px}
-nav a,button{padding:8px 13px;background:#302c30;border:1px solid #504b50;border-radius:7px;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
-nav a.active,button[aria-pressed=true]{background:#ffd7aa;color:#301f17;border-color:#ffd7aa;font-weight:600}
-button:hover,nav a:hover{border-color:#ffd7aa}main{max-width:1090px;margin:auto;padding:24px}
-h1{font-size:26px;margin:0 0 18px;letter-spacing:-.7px}section{display:grid;grid-template-columns:1fr 1fr 300px;gap:24px;align-items:start}
-video{width:100%;aspect-ratio:9/16;display:block;background:#090909;border-radius:9px;max-height:72vh;object-fit:contain}
-figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:15px}
-small,aside,p,output{color:#c6bfc4;font-size:14px}article{padding-top:1px}article div{margin:12px 0 24px}label,b{font-weight:600}
-textarea{display:block;width:100%;margin:10px 0;padding:12px;font:inherit;background:#231f23;color:inherit;border:1px solid #544e54;border-radius:8px;resize:vertical}
-footer{margin-top:26px;display:flex;gap:12px;justify-content:space-between}p{line-height:1.6}section.single{grid-template-columns:minmax(270px,385px) minmax(270px,375px);justify-content:center}
-@media(max-width:880px){section,section.single{grid-template-columns:1fr 1fr;gap:14px}article{grid-column:1/-1}section.single figure{grid-column:1/-1;width:min(100%,330px);margin:auto}header{gap:10px}aside{margin:0}nav{order:3;width:100%;justify-content:space-between}nav a{padding:7px 10px}main{padding:16px}h1{font-size:22px}figcaption{font-size:13px;flex-wrap:wrap;gap:4px}header strong{font-size:16px}small{font-size:12px}}
-
-header{gap:12px}header strong{margin-right:8px}
-button,a{touch-action:manipulation}button{min-height:42px}
-aside a{font-size:14px}
-output{display:block;min-height:22px}
-.loading{display:grid;place-items:center;background:#0d0b0e;border-radius:9px;aspect-ratio:9/16;max-height:70vh;margin:auto;color:#dbc9ba;font-size:14px}
-[hidden]{display:none!important}figure button{margin-top:8px}nav a{min-width:35px;text-align:center}
-article div{gap:6px}article button{padding:8px 12px}
-#report{max-width:700px;margin:auto}#report p{border-bottom:1px solid #504b50;padding-bottom:14px;white-space:pre-wrap;overflow-wrap:anywhere}#report a{color:#ffd7aa}
-@media(max-width:880px){header{padding:9px 14px;gap:8px}nav{gap:4px;order:4}nav a{padding:8px 5px;flex:1}header strong{margin:0}aside{margin-left:auto}header>a{font-size:14px}section{gap:10px}footer{margin:16px 0 24px}article div{margin:8px 0 14px}article p{margin:0 0 10px;font-size:13px}figcaption{min-height:41px;align-content:start}section.single figure{width:min(100%,29vh)}section.single figcaption{min-height:0}.loading{width:100%}textarea{font-size:16px}h1{font-size:20px;margin:0 0 12px}}
-@media(max-width:360px){main{padding:12px}header{padding:8px}article button{padding:6px 10px}}
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#100e0e"><title>Moonshine · 7 reels</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#100e0e;color:white;font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}
+:root{--gold:#ffda98;--paper:#fff8ee;--pad:max(16px,env(safe-area-inset-left));--bottom:max(12px,env(safe-area-inset-bottom))}
+a,button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{text-underline-offset:4px}button{padding:0 12px;background:#211e1fca;border:1px solid #ffffff42;border-radius:12px;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button:active{transform:scale(.97)}button[aria-pressed=true],.primary{color:#2b1d0c;background:var(--gold);border-color:transparent}
+[hidden]{display:none!important}svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#app{height:100vh;height:100dvh;position:relative;margin:auto;max-width:max(480px,56.25dvh);background:#080707;isolation:isolate}
+main{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;overflow-anchor:none}
+main::-webkit-scrollbar{display:none}
+section{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+section img,video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0a0a;pointer-events:none}
+section img{object-fit:cover;filter:blur(17px) brightness(.55);transform:scale(1.12)}
+video{background:transparent}section:after{position:absolute;content:"";inset:0;pointer-events:none;background:linear-gradient(#000b,transparent 25%,transparent 59%,#000a 79%,#060404f5)}
+header,footer{position:absolute;left:0;right:0;z-index:2;pointer-events:none;padding:0 var(--pad)}header{top:max(7px,env(safe-area-inset-top))}footer{bottom:var(--bottom)}
+header :is(a,button),footer :is(a,button,input),nav,.switch{pointer-events:auto}
+.row,nav,.switch,.choices,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row b{font-size:18px;letter-spacing:-.6px}.row a{font-size:14px;font-weight:600;padding:11px 0}.row span{flex:1}
+nav{gap:5px}nav a{flex:1;position:relative;text-align:center;font-size:13px;text-decoration:none;font-variant-numeric:tabular-nums;font-weight:600;color:#eee;padding:9px 0 11px;text-shadow:0 1px 4px #000}
+nav a:after{content:'';display:block;height:3px;border-radius:2px;background:#ffffff52;position:absolute;bottom:3px;left:0;right:0}
+nav a.done:after{background:#ffd390a8}nav a[aria-current=true]{color:var(--gold)}nav a[aria-current=true]:after{background:var(--gold);height:5px}
+.switch{gap:0;padding:3px;border-radius:14px;background:#0c0909b8;width:max-content;max-width:100%;margin:9px auto 0}
+.switch button{background:transparent;border:0;min-height:36px;padding:0 13px;font-size:14px}
+.switch button[aria-pressed=true]{background:#fff8ee;color:#211610}
+#sound{padding:0;width:44px;border-radius:50%}
+#status{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:1;max-width:90%;background:#12100ed9;color:#fff;font-size:14px;border-radius:18px;padding:10px 18px;white-space:nowrap;text-align:center}
+#status:empty{display:none}#status button{border:0;background:none}
+h1,h2,p{margin:0}h1{font-size:22px;line-height:1.15;letter-spacing:-.65px;margin-top:3px}#byline{font-size:13px;font-weight:600;color:#fae6c4}
+#current{min-width:0;text-shadow:0 1px 7px #000}#noteButton{flex:none;border-radius:24px}
+.line{margin:3px 0 7px}#progress{width:100%;height:30px;margin:0;accent-color:var(--gold);cursor:pointer}time{font:12px/1.2 ui-monospace,monospace;white-space:nowrap}
+.choices button{flex:1;min-height:48px;font-size:15px;padding:0 7px;background:#302b2ce6}
+.choices button[aria-pressed=true]{background:var(--gold)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#dbd3ca;min-height:25px;padding-top:7px;gap:4px}
+.meta output{text-align:right}#arrows{position:absolute;left:calc(100% + 16px);top:46%;display:grid;gap:9px}#arrows button{border-radius:50%;width:46px}#arrows button:disabled{opacity:.28}
+dialog{position:fixed;inset:auto 0 0;margin:0 auto;padding:20px 18px max(20px,env(safe-area-inset-bottom));width:min(100%,500px);max-width:none;max-height:88dvh;background:#1d1919;color:var(--paper);border:1px solid #403738;border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0704079e}dialog h2{font-size:21px;letter-spacing:-.45px}dialog small{color:var(--gold);font-weight:500}
+dialog label{display:block;margin:16px 0 8px;font-size:14px}textarea{display:block;width:100%;resize:vertical;padding:12px;font:16px/1.45 inherit;font-family:inherit;font-size:16px;line-height:1.45;border:1px solid #76645a;border-radius:12px;color:white;background:#120f0f;margin-bottom:12px}
+textarea:focus{outline:1px solid var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px}
+dialog output{font-size:13px;color:#e2d9cf}#list{margin:14px 0}
+#list a{display:flex;align-items:center;gap:12px;border-top:1px solid #453d39;padding:10px 0;text-decoration:none}
+#list img{width:40px;aspect-ratio:9/14;object-fit:cover;border-radius:5px;background:#292424}
+#list span{flex:1;min-width:0;overflow-wrap:anywhere}
+#list b{text-decoration:underline;font-size:15px}#list p{font-size:14px;color:#dfd4ca;white-space:pre-wrap;margin-top:5px}
+#list strong{color:var(--gold);font-size:14px}
+@media(max-width:660px){#arrows{display:none}}
+@media(max-height:650px){header{top:3px}.switch{margin-top:2px}.line{margin:0}.choices button{min-height:40px}h1{font-size:19px}footer{bottom:6px}nav a{padding:4px 0 8px}}
+@media(max-height:460px){header{width:38%;top:5px}footer{left:64%}#app{max-width:none}#arrows,.row b,#count{display:none}.switch{flex-wrap:wrap}.choices{flex-wrap:wrap}.meta{font-size:11px}#current h1{font-size:17px}.choices button{min-width:40%}#noteButton{font-size:0;padding:5px}.switch button{font-size:12px;padding:0 6px}}
 </style>
-<header><strong>Moonshine</strong><nav></nav><aside></aside><a id="all">All notes</a></header><main></main>
+<div id="app"><main aria-label="Moonshine reels"></main>
+<header><div class="row"><b>Moonshine</b><span></span><a id="all">All notes</a><button id="sound" aria-label="Turn sound on"></button></div>
+<nav aria-label="Rounds"></nav><div class="switch" aria-label="Compare videos"></div></header>
+<div id="status" role="status"></div>
+<footer><div class="row"><div id="current"><div id="byline"></div><h1></h1></div><button id="noteButton"></button></div>
+<div class="line"><input type="range" id="progress" aria-label="Seek" min="0" max="1000" value="0"><time></time></div>
+<div class="choices" aria-label="Your pick"></div><div class="meta"><span id="count"></span><output></output></div></footer>
+<div id="arrows"><button id="prev" aria-label="Previous round">↑</button><button id="next" aria-label="Next round">↓</button></div></div>
+<dialog><div class="row"><div><small id="tag"></small><h2></h2></div><button class="primary" id="close">Done</button></div>
+<label for="note"></label><textarea id="note" rows="3" placeholder="What would you keep or change?"></textarea>
+<div class="actions"><output aria-live="polite"></output><button id="retry">Sync now</button></div>
+<div id="list"></div><div class="actions"><button id="stamp"></button><button id="copy">Copy answers</button><button id="summary">All notes</button></div></dialog>
 <script type="module">
 const titles=['Room to crowd','Performer and audience','People and atmosphere','Sing it back','Around the tables','After midnight','Hands up']
 const $=s=>document.querySelector(s)
 const [secret,part]=location.hash.slice(1).split('/')
 if(!/^[a-f0-9]{64}$/.test(secret)){
- $('header').innerHTML='<strong>Moonshine</strong>'
+ $('#app').innerHTML='<main style="padding:30px"></main>'
  $('main').innerHTML='<h1>Reel review</h1><p>Open the full review link in Apple Notes to unlock the videos and feedback.</p>'
 }else{
 const enc=new TextEncoder(),dec=new TextDecoder()
@@ -59,8 +92,8 @@ function cache(){
  writes=writes.then(async()=>localStorage.setItem(local,await seal(snap))).catch(()=>{warning='Browser storage unavailable. '})
 }
 function say(t){status=t;for(const o of document.querySelectorAll('output'))o.textContent=warning+t}
-function schedule(ms=550){clearTimeout(timer);timer=setTimeout(sync,ms)}
-function save(k,v){pending[k]=data[k]=v;version++;cache();say('Saving…');schedule()}
+function schedule(ms=400){clearTimeout(timer);timer=setTimeout(sync,ms)}
+function save(k,v){clearTimeout(autoNext);pending[k]=data[k]=v;version++;cache();say('Saving…');schedule()}
 async function read(){
  const r=await fetch(store,{cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error('read')
@@ -85,84 +118,228 @@ async function sync(){
   }else data=merged
   cache()
   refresh()
-  say(Object.keys(pending).length?'Saving…':'Synced across devices')
- }catch{say(Object.keys(pending).length?'Not synced. Retry when online.':'Can’t check saved notes. Retry.')}
+  say(Object.keys(pending).length?'Saving…':'Synced')
+ }catch{say(Object.keys(pending).length?'Saved here · retry sync':'Can’t check saved notes. Retry.')}
  finally{busy=false;if(start!==version)schedule(100)}
 }
 const link=n=>'#'+secret+'/'+n
+const spec={"B1":[5715805,20090,21.6],"B2":[5494956,15242,22],"B3":[5190213,13450,18.6],"B4":[4776863,9157,20],"B5":[5517550,11195,18.4],"B6":[4862074,9259,17.6],"B7":[5252395,11365,21],"A1":[6718028,27134,29.4],"A2":[8038994,13980,26.466667],"A3":[7283486,12326,25.2]}
+const main=$('main'),sheet=$('dialog'),box=$('#note'),statusBox=$('#status')
+const num=n=>String(n).padStart(2,'0'),fmt=s=>Math.floor(s/60)+':'+num(Math.floor(s%60))
+const icons={mute:'<path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/>',on:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8M18 4q8 8 0 16"/>',note:'<path d="M5 3h14a2 2 0 012 2v11a2 2 0 01-2 2h-9l-6 4v-4a2 2 0 01-1-2V5a2 2 0 012-2ZM7 8h10M7 13h6"/>'}
+const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>'
+const order=['A1','B1','A2','B2','A3','B3','B4','B5','B6','B7']
+const versions=['','A','A','A','B','B','B','B']
+const code=n=>versions[n]+n, name=n=>versions[n]==='A'?'A · Gemini 4 Neon':'B · GPT-6.3 Astra'
+const route=(n,v)=>link(n)+(v?'/'+v:'')
+const urlPath=()=>location.hash.split('/').slice(1)
+const replacePath=path=>history.replaceState(null,'',path)
+const media=new Map(),thumbs=new Map(),activeLoads=new Set(),failed=new Set()
+let pool=[],sound=false,paused=false,blocked=false,editor='',effect=0,moving=false,autoNext=0
+const progress=$('#progress')
+main.innerHTML=titles.map((t,i)=>'<section aria-label="'+num(i+1)+' '+t+'"><img alt=""><video playsinline muted loop preload="auto"></video></section>').join('')
+const films=[null,...document.querySelectorAll('video')]
+const active=()=>films[current]
+const label=()=>num(current)+' · '+titles[current-1]
+const result=(i)=>!data['pick'+i]?'—':i<=3?data['pick'+i]:data['pick'+i]==='B'?'Keep':'Pass'
+const clean=k=>String(data[k]||'').trim()
+$('nav').innerHTML=titles.map((t,i)=>'<a href="'+link(i+1)+'" aria-label="'+num(i+1)+' '+t+'">'+num(i+1)+'</a>').join('')
+$('#all').href=link('notes')
+function nav(e,n){if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();go(n)}}
+$('nav').querySelectorAll('a').forEach((a,i)=>a.onclick=e=>nav(e,i+1))
+$('#all').onclick=e=>{e.preventDefault();edit(true)}
+$('#prev').onclick=()=>go(current-1)
+$('#next').onclick=()=>go(current+1)
+function clock(){
+ const v=active()
+ if(!v)return
+ const t=v.currentTime||0,total=spec[code(current)][2]
+ if(!moving)progress.value=Math.round(t*1000/total)
+ $('time').textContent=fmt(t)+' / '+fmt(Math.round(total))
+}
+progress.oninput=()=>{const v=active();if(v.readyState)v.currentTime=+progress.value*spec[code(current)][2]/1000;clock()}
+progress.onpointerdown=()=>moving=true
+window.addEventListener('pointerup',()=>moving=false)
+function showState(){
+ const k=code(current)
+ if(failed.has(k)){statusBox.innerHTML='<button>Retry video</button>';statusBox.firstChild.onclick=()=>{failed.delete(k);media.delete(k);active().removeAttribute('src');prioritize();showState()};return}
+ if(paused||blocked){statusBox.innerHTML='<button>▶ Play</button>';statusBox.firstChild.onclick=()=>toggle(true);return}
+ statusBox.textContent=(!active().readyState||active().paused)&&!sheet.open?'Loading '+k[0]+'…':''
+}
+function speaker(){
+ $('#sound').innerHTML=svg(sound?'on':'mute')
+ $('#sound').setAttribute('aria-label',sound?'Mute':'Turn sound on')
+}
+function play(){
+ const v=active(),stamp=++effect
+ if(document.hidden||sheet.open||paused||!v.hasAttribute('src'))return
+ v.muted=!sound
+ const valid=()=>stamp===effect&&v===active()&&!sheet.open&&!paused&&!document.hidden
+ v.play().then(()=>{if(valid()){blocked=false;showState()}}).catch(async e=>{
+ if(!valid()||e.name==='AbortError')return
+ if(!v.muted){v.muted=true;sound=false;speaker();try{await v.play();return}catch{}}
+ if(valid()){blocked=true;showState()}
+ })
+}
+function toggle(force=false){
+ if(!force&&!active().paused){paused=true;active().pause()}
+ else{paused=false;blocked=false;play()}
+ showState()
+}
+$('#sound').onclick=()=>{sound=!sound;speaker();active().muted=!sound;toggle(true)}
+films.slice(1).forEach((v,i)=>{
+ const n=i+1
+ v.parentElement.onclick=()=>{if(n===current)toggle()}
+ v.ontimeupdate=()=>{if(n===current)clock()}
+ v.onplaying=()=>{if(n!==current||sheet.open||paused||document.hidden){v.pause();return}blocked=false;showState()}
+ v.oncanplay=()=>{if(n===current&&v.paused&&!blocked)play()}
+ v.onwaiting=()=>{if(n===current&&!paused)statusBox.textContent='Loading '+versions[n]+'…'}
+ v.onerror=()=>{if(v.hasAttribute('src')&&v.dataset.code===code(n)){failed.add(code(n));if(n===current)showState()}}
+})
+async function loadFile(k,poster=false){
+ const f=(poster?'p':'')+k
+ const r=await fetch('v14/'+f+'.bin')
+ if(!r.ok)throw Error('load')
+ const buf=new Uint8Array(await r.arrayBuffer())
+ if(buf.length!==spec[k][+poster])throw Error('size')
+ const bytes=await decrypt(video,buf,f)
+ return URL.createObjectURL(new Blob([bytes],{type:poster?'image/jpeg':'video/mp4'}))
+}
+function attach(n){
+ const k=code(n),v=films[n]
+ if(thumbs.has(k)){
+ v.parentNode.firstChild.src=thumbs.get(k);v.poster=thumbs.get(k)
+ }
+ if(v.dataset.code!==k){v.pause();v.removeAttribute('src');v.load();v.dataset.code=k}
+ if(media.has(k)&&Math.abs(n-current)<=1&&!v.hasAttribute('src')){
+  v.muted=true;v.src=media.get(k);v.load()
+  if(n===current)play()
+ }
+ if(Math.abs(n-current)>1&&v.hasAttribute('src')){v.removeAttribute('src');v.load()}
+}
+function pump(){
+ while(pool.length&&activeLoads.size<3){
+ const next=pool.shift()
+ if(!next||media.has(next)||activeLoads.has(next)||failed.has(next))continue
+ activeLoads.add(next)
+ loadFile(next).then(u=>{media.set(next,u);const n=+next[1];if(code(n)===next)attach(n)})
+ .catch(()=>{failed.add(next);if(next===code(current))showState()})
+ .finally(()=>{activeLoads.delete(next);pump();ready()})
+ }
+}
+function prioritize(){
+ const n=current,k=code(n)
+ pool=[k,n<=3?(k[0]==='A'?'B':'A')+n:null,n<7?code(n+1):null,n>1?code(n-1):null,...order.slice().sort((a,b)=>Math.abs(+a[1]-n)-Math.abs(+b[1]-n))]
+ for(let j=1;j<=7;j++)attach(j)
+ pump()
+}
+function ready(){if(editor==='overall')$('#tag').textContent='Moonshine · '+media.size+' of 10 videos ready'}
 function refresh(){
- if(!current){
-  const list=$('#list');if(!list)return;list.replaceChildren()
-  titles.forEach((name,i)=>{
-   const p=document.createElement('p'),a=document.createElement('a')
-   a.href=link(i+1);a.textContent='0'+(i+1)+'  '+name
-   p.append(a,'  ·  '+(data['pick'+(i+1)]||'No pick')+'\n'+(data['note'+(i+1)]||'—'));list.append(p)
-  })
- }else{
-  document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pick===data['pick'+current])))
- }
- const box=$('textarea')
- if(box&&box!==document.activeElement)box.value=data[box.id]||''
+ if(!current)return
+ const count=titles.filter((_,i)=>data['pick'+(i+1)]).length
+ $('#count').textContent=count+' of 7 picked'
+ $('nav').querySelectorAll('a').forEach((a,i)=>{a.setAttribute('aria-current',String(i+1===current));a.classList.toggle('done',!!data['pick'+(i+1)])})
+ $('#noteButton').innerHTML=svg('note')+(clean('note'+current)?'Edit note':'Note')
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(data['pick'+current]===b.dataset.pick)))
+ if(editor&&box!==document.activeElement)box.value=data[editor]||''
+ if(editor==='overall')report()
 }
-async function film(letter,n,signal){
- const code=letter+n,fig=$('#'+code),v=fig.querySelector('video'),msg=fig.querySelector('.loading'),retry=fig.querySelector('button')
- retry.hidden=true;msg.textContent='Loading '+letter+'…'
- let object
- try{
-  const r=await fetch(code+'.bin',{signal})
-  if(!r.ok)throw Error()
-  const total={"B1": 26055277, "B2": 25004051, "B3": 25504065, "B4": 31820672, "B5": 39997577, "B6": 36496489, "B7": 24240824, "A1": 38322950, "A2": 53928487, "A3": 37301905}[code]
-  let buf
-  if(total&&r.body){
-   const reader=r.body.getReader()
-   let size=0;buf=new Uint8Array(total)
-   while(true){const {done,value}=await reader.read();if(done)break;buf.set(value,size);size+=value.length;msg.textContent='Loading '+letter+' · '+Math.round(100*size/total)+'%'}
-  }else buf=new Uint8Array(await r.arrayBuffer())
-  if(signal.aborted)return
-  const clear=await decrypt(video,buf,code)
-  if(signal.aborted)return
-  object=URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));urls.push(object)
-  const a=$('#open'+letter);a.href=object;a.hidden=false
-  v.onloadedmetadata=()=>{fig.querySelector('small').textContent=v.duration.toFixed(1)+' s';msg.hidden=true;v.hidden=false}
-  v.onplay=()=>document.querySelectorAll('video').forEach(x=>{if(v!==x)x.pause()})
-  v.onerror=()=>{msg.textContent='Playback unavailable';msg.hidden=false;retry.hidden=false}
-  v.src=object+'#t=0.001';v.load()
- }catch{if(!signal.aborted){msg.textContent='Couldn’t load '+letter;retry.hidden=false}}
- retry.onclick=()=>film(letter,n,signal)
+function controls(){
+ const n=current
+ $('#prev').disabled=n===1;$('#next').disabled=n===7
+ $('#byline').textContent=num(n)+' / 07   ·   '+name(n)
+ $('h1').textContent=titles[n-1]
+ $('.switch').hidden=n>3
+ $('.switch').innerHTML=n>3?'':['A','B'].map(v=>'<button data-version="'+v+'" aria-pressed="'+(v===versions[n])+'">'+(v==='A'?'A · Gemini':'B · Astra')+'</button>').join('')
+ document.querySelectorAll('[data-version]').forEach(b=>b.onclick=()=>go(n,b.dataset.version))
+ $('.choices').innerHTML=(n<=3?['A','B','Both','Neither']:['B','Neither']).map(x=>'<button data-pick="'+x+'">'+(n<=3?x:x==='B'?'Keep':'Pass')+'</button>').join('')
+ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+ const val=data['pick'+n]===b.dataset.pick?'':b.dataset.pick
+ save('pick'+n,val);refresh();clearTimeout(autoNext)
+ if(val)autoNext=setTimeout(()=>{if(!sheet.open&&current===n){for(let i=1;i<=7;i++){const j=(n+i-1)%7+1;if(!data['pick'+j]){go(j);break}}}},850)
+ })
+ refresh();speaker();clock()
 }
-function draw(){
- aborter?.abort();aborter=new AbortController()
- document.querySelectorAll('video').forEach(v=>{v.pause();v.onerror=null;v.removeAttribute('src');v.load()})
- urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
- const path=location.hash.split('/')[1]
- current=path==='notes'?0:/^[1-7]$/.test(path)?Number(path):1
- const n=current,paired=n<=3
- $('nav').innerHTML=titles.map((t,i)=>'<a class="'+(i+1===n?'active':'')+'" href="'+link(i+1)+'" title="'+t+'">0'+(i+1)+'</a>').join('')
- $('#all').href=link(n?'notes':1);$('#all').textContent=n?'All notes':'Reels'
- const actions='<output aria-live="polite"></output><button id="sync">Sync now</button>'
- $('aside').replaceChildren()
- if(n){
- const letters=paired?['A','B']:['B']
- $('aside').innerHTML=letters.map(l=>'<a hidden id="open'+l+'" target="_blank" rel="noopener">Open '+l+'</a>').join('')
- const films=letters.map(l=>'<figure id="'+l+n+'"><figcaption><b>'+l+' · '+(l==='A'?'Gemini 4 Neon':'GPT-6.3 Astra')+'</b><small></small></figcaption><div class="loading"></div><video hidden playsinline controls preload="auto"></video><button hidden>Retry video</button></figure>').join('')
- const picks=(paired?['A','B','Both','Neither']:['B','Neither']).map(x=>'<button data-pick="'+x+'">'+(paired?x:x==='B'?'Keep B':'Pass')+'</button>').join('')
- $('main').innerHTML='<h1>0'+n+' &nbsp; '+titles[n-1]+'</h1><section class="'+(paired?'':'single')+'">'+films+'<article>'+(paired?'':'<p>Gemini A is missing for this round.</p>')+'<b>Your pick</b><div>'+picks+'</div><label for="note'+n+'">Notes for 0'+n+'</label><textarea id="note'+n+'" rows="3" placeholder="What would you keep or change?"></textarea>'+actions+'<footer>'+(n>1?'<a href="'+link(n-1)+'">Previous</a>':'<span></span>')+'<a href="'+link(n===7?'notes':n+1)+'">'+(n===7?'All notes':'Next reel')+' →</a></footer></article></section>'
- document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{save('pick'+n,data['pick'+n]===b.dataset.pick?'':b.dataset.pick);refresh()})
- letters.forEach(l=>film(l,n,aborter.signal))
- }else{
- $('main').innerHTML='<article id="report"><h1>All notes</h1><label for="overall">Overall feedback</label><textarea id="overall" rows="3" placeholder="Thoughts on the whole set"></textarea>'+actions+' <button id="copy">Copy answers</button><section id="list" style="display:block"></section></article>'
- $('#copy').onclick=async()=>{
- const text='Moonshine\n'+(data.overall||'')+'\n'+[...document.querySelectorAll('#list p')].map(p=>p.textContent).join('\n\n')
- try{await navigator.clipboard.writeText(text);$('#copy').textContent='Copied'}catch{prompt('Copy answers',text)}
- }
- }
- $('textarea').oninput=e=>save(e.target.id,e.target.value)
- $('textarea').onblur=()=>{if(Object.keys(pending).length)schedule(0);else if(document.querySelector('textarea'))refresh()}
- $('#sync').onclick=()=>{say('Checking notes…');sync()}
- refresh();say(status);window.scrollTo(0,0)
+function activate(n){
+ clearTimeout(autoNext);effect++;current=n;paused=false;blocked=false;moving=false
+ films.slice(1).forEach(v=>{v.pause();v.muted=true})
+ const k=code(n)
+ replacePath(route(n,n<=3?versions[n]:null))
+ controls();prioritize()
+ if(active().readyState)active().currentTime=0
+ play();showState()
 }
-window.onhashchange=draw;window.ononline=sync
-document.addEventListener('visibilitychange',()=>{if(!document.hidden||Object.keys(pending).length)sync()})
-draw();sync()
+function go(n,ver){
+ if(n<1||n>7)return
+ if(sheet.open){editor='';sheet.close()}
+ if(n<=3&&['A','B'].includes(ver))versions[n]=ver
+ main.scrollTop=(n-1)*main.clientHeight;activate(n)
+}
+function scroll(){
+ const n=Math.min(7,Math.max(1,1+Math.round(main.scrollTop/main.clientHeight)))
+ if(n!==current&&!sheet.open)activate(n)
+}
+main.addEventListener('scroll',scroll,{passive:true})
+main.addEventListener('touchstart',()=>clearTimeout(autoNext),{passive:true})
+window.addEventListener('resize',()=>{if(current)main.scrollTop=(current-1)*main.clientHeight})
+function report(){
+ const list=$('#list');list.replaceChildren()
+ for(let n=1;n<=7;n++){
+ const a=document.createElement('a'),img=document.createElement('img'),span=document.createElement('span'),b=document.createElement('b'),p=document.createElement('p'),strong=document.createElement('strong')
+ a.href=link(n);a.onclick=e=>nav(e,n)
+ if(thumbs.has(code(n)))img.src=thumbs.get(code(n));img.alt=''
+ b.textContent=num(n)+' · '+titles[n-1]
+ p.textContent=clean('note'+n)
+ strong.textContent=result(n);span.append(b,p);a.append(img,span,strong);list.append(a)
+ }
+ ready()
+}
+function edit(all){
+ clearTimeout(autoNext);effect++;active().pause()
+ editor=all?'overall':'note'+current
+ for(const x of ['#stamp','#summary'])$(x).hidden=all
+ $('#list').hidden=$('#copy').hidden=!all
+ $('h2').textContent=all?'All picks and notes':label()
+ $('#tag').textContent=all?'Moonshine':name(current)+' · '+fmt(active().currentTime)
+ $('label').textContent=all?'Overall feedback':'Notes for round '+num(current)
+ $('#stamp').textContent='Insert '+versions[current]+' · '+fmt(active().currentTime)
+ box.value=data[editor]||''
+ if(all){report();replacePath(link('notes'))}
+ if(!sheet.open)sheet.showModal()
+ sheet.scrollTop=0;showState()
+ if(!all)box.focus()
+}
+$('#noteButton').onclick=()=>edit(false)
+$('#summary').onclick=()=>edit(true)
+box.oninput=()=>save(editor,box.value)
+box.onblur=()=>{if(Object.keys(pending).length)schedule(0)}
+$('#stamp').onclick=()=>{box.setRangeText(versions[current]+' '+fmt(active().currentTime)+' — ',box.selectionStart,box.selectionEnd,'end');box.focus();box.oninput()}
+$('#close').onclick=()=>sheet.close()
+sheet.onclose=()=>{if(!editor)return;editor='';replacePath(route(current,current<=3?versions[current]:null));refresh();play();showState()}
+$('#retry').onclick=()=>{say('Checking…');sync()}
+$('#copy').onclick=async()=>{
+ const body=['Moonshine',clean('overall'),...titles.map((t,i)=>num(i+1)+' '+t+' · '+result(i+1)+'\n'+clean('note'+(i+1)))].join('\n')
+ try{await navigator.clipboard.writeText(body);$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy answers',1500)}catch{prompt('Copy answers',body)}
+}
+window.onkeydown=e=>{
+ if(sheet.open||e.target.matches('input,textarea,button,a'))return
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();go(current+(e.key==='ArrowDown'?1:-1))}
+ if(e.key===' '){e.preventDefault();toggle()}
+}
+function start(){
+ const [p,v]=urlPath()
+ const n=/^[1-7]$/.test(p)?Number(p):current||1
+ go(n,v)
+ if(p==='notes')edit(true)
+}
+history.scrollRestoration='manual'
+window.onhashchange=start
+window.ononline=()=>{sync();failed.clear();prioritize();play()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){active().pause();if(Object.keys(pending).length)sync()}else{play();sync()}})
+window.onpageshow=e=>{if(e.persisted){play();sync()}}
+start();say(status);sync()
+for(const k of [code(current),...order.filter(x=>x!==code(current))])loadFile(k,true).then(u=>{
+ thumbs.set(k,u);const n=+k[1];if(code(n)===k)attach(n);if(editor==='overall')report()
+}).catch(()=>{})
 }
 </script></html>
